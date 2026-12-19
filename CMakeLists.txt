@@ -3,8 +3,6 @@ project(parallelprogramming)
 
 set(CMAKE_CXX_STANDARD 23)
 
-add_executable(parallelprogramming main.cpp)
-
 add_subdirectory(lw1)
 add_subdirectory(lw2)
 add_subdirectory(lw3)
