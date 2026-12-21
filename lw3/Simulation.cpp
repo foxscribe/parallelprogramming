@@ -27,7 +27,7 @@ namespace {
         }
 
         void TakeTurn() override {
-            if (!g_stopRequested.load(std::memory_order_relaxed))
+            if (!g_stopRequested.load())
                 m_action();
         }
 
@@ -176,9 +176,9 @@ void Simulation::Log(const std::string &message) const {
 }
 
 void Simulation::RunSingle() {
-    while (!g_stopRequested.load(std::memory_order_relaxed)) {
+    while (!g_stopRequested.load()) {
         for (auto *participant: m_participants) {
-            if (g_stopRequested.load(std::memory_order_relaxed))
+            if (g_stopRequested.load())
                 break;
 
             participant->TakeTurn();
@@ -191,7 +191,7 @@ void Simulation::RunParallel() {
 
     for (auto *participant: m_participants) {
         threads.emplace_back([participant] {
-            while (!g_stopRequested.load(std::memory_order_relaxed)) {
+            while (!g_stopRequested.load()) {
                 participant->TakeTurn();
                 std::this_thread::yield();
             }

@@ -12,7 +12,7 @@ std::atomic g_stopRequested(false);
 
 namespace {
     void SignalHandler(int) {
-        g_stopRequested.store(true, std::memory_order_relaxed);
+        g_stopRequested.store(true);
     }
 
     struct Arguments {
@@ -81,13 +81,13 @@ int main(const int argc, char *argv[]) {
         const auto deadline =
                 start + std::chrono::seconds(seconds);
 
-        while (!g_stopRequested.load(std::memory_order_relaxed) &&
+        while (!g_stopRequested.load() &&
                std::chrono::steady_clock::now() < deadline) {
             std::this_thread::sleep_for(
                 std::chrono::milliseconds(20));
         }
 
-        g_stopRequested.store(true, std::memory_order_relaxed);
+        g_stopRequested.store(true);
 
         simulationThread.join();
 
