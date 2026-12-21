@@ -12,7 +12,6 @@
 namespace {
     struct Rect {
         int x0{}, y0{}, x1{}, y1{};
-        bool assigned = true;
     };
 
     struct Image {

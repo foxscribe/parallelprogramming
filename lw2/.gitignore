@@ -1,4 +1,5 @@
 output*.bmp
-benchmark.png
+benchmark*.png
+benchmark*.jpg
 raw_results.csv
 results.csv
